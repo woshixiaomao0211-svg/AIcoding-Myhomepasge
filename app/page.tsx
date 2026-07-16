@@ -1,5 +1,8 @@
 import Hero from "@/components/hero";
 import Skills from "@/components/skills";
+import Services from "@/components/services";
+import Cases from "@/components/cases";
+import Books from "@/components/books";
 
 export default function Home() {
   return (
@@ -8,29 +11,11 @@ export default function Home() {
 
       <Skills />
 
-      {/* 服务区 */}
-      <section
-        id="services"
-        className="min-h-screen flex items-center justify-center bg-background"
-      >
-        <h2 className="text-3xl font-bold text-foreground">服务 (Services)</h2>
-      </section>
+      <Services />
 
-      {/* 案例区 */}
-      <section
-        id="cases"
-        className="min-h-screen flex items-center justify-center bg-muted/50"
-      >
-        <h2 className="text-3xl font-bold text-foreground">案例 (Cases)</h2>
-      </section>
+      <Cases />
 
-      {/* 图书区 */}
-      <section
-        id="books"
-        className="min-h-screen flex items-center justify-center bg-background"
-      >
-        <h2 className="text-3xl font-bold text-foreground">图书 (Books)</h2>
-      </section>
+      <Books />
 
       {/* 评价区 */}
       <section
