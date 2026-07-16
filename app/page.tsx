@@ -1,17 +1,12 @@
 import Hero from "@/components/hero";
+import Skills from "@/components/skills";
 
 export default function Home() {
   return (
     <main>
       <Hero />
 
-      {/* 技能区 */}
-      <section
-        id="skills"
-        className="min-h-screen flex items-center justify-center bg-muted/50"
-      >
-        <h2 className="text-3xl font-bold text-foreground">技能 (Skills)</h2>
-      </section>
+      <Skills />
 
       {/* 服务区 */}
       <section
