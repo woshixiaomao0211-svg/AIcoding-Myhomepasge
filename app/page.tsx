@@ -1,13 +1,9 @@
+import Hero from "@/components/hero";
+
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      {/* 主视觉区 */}
-      <section
-        id="hero"
-        className="min-h-screen flex items-center justify-center bg-background"
-      >
-        <h2 className="text-3xl font-bold text-foreground">主视觉区 (Hero)</h2>
-      </section>
+    <main>
+      <Hero />
 
       {/* 技能区 */}
       <section
