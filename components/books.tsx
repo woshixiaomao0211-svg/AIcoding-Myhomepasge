@@ -30,7 +30,7 @@ const books = [
 
 export default function Books() {
   return (
-    <section id="books" className="bg-muted/50">
+    <section id="books" className="bg-[#f0f2f7]">
       <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
         {/* 标题 */}
         <h2 className="text-center text-3xl sm:text-4xl font-bold text-foreground">

@@ -21,7 +21,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="bg-muted/50">
+    <section id="services" className="bg-[#f0f2f7]">
       <div className="mx-auto max-w-5xl px-6 py-24 sm:py-32">
         {/* 标题 */}
         <h2 className="text-center text-3xl sm:text-4xl font-bold text-foreground">
