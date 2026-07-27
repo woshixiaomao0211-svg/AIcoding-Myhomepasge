@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
 const links = [
   { label: "首页", href: "#hero" },
@@ -9,11 +10,15 @@ const links = [
   { label: "案例", href: "#cases" },
   { label: "图书", href: "#books" },
   { label: "评价", href: "#reviews" },
+  { label: "博客", href: "#blog" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -24,9 +29,16 @@ export default function Navbar() {
 
   const handleClick = (href: string) => {
     setOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+
+    if (isHome) {
+      // 在首页：平滑滚动到对应区块
+      const el = document.querySelector(href);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      // 不在首页：跳转到首页 + 锚点
+      router.push("/" + href);
     }
   };
 
@@ -39,7 +51,7 @@ export default function Navbar() {
       <div className="mx-auto max-w-6xl flex items-center justify-between px-6 h-16">
         {/* 左侧：网站名称 */}
         <a
-          href="#hero"
+          href={isHome ? "#hero" : "/#hero"}
           onClick={(e) => {
             e.preventDefault();
             handleClick("#hero");
@@ -49,12 +61,12 @@ export default function Navbar() {
           MyBrandSite
         </a>
 
-        {/* 桌面端：直接显示导航链接 */}
+        {/* 桌面端：导航链接 */}
         <ul className="hidden md:flex items-center gap-8 text-sm font-medium">
           {links.map((link) => (
             <li key={link.href}>
               <a
-                href={link.href}
+                href={isHome ? link.href : "/" + link.href}
                 onClick={(e) => {
                   e.preventDefault();
                   handleClick(link.href);
@@ -67,7 +79,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* 移动端：汉堡按钮（仅在 < 768px 显示） */}
+        {/* 移动端：汉堡按钮 */}
         <button
           onClick={() => setOpen(!open)}
           className="md:hidden z-10 p-2 text-foreground"
@@ -98,7 +110,7 @@ export default function Navbar() {
           {links.map((link) => (
             <li key={link.href} className="border-b border-border/50 last:border-b-0">
               <a
-                href={link.href}
+                href={isHome ? link.href : "/" + link.href}
                 onClick={(e) => {
                   e.preventDefault();
                   handleClick(link.href);
